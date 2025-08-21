@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistema de Análisis</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <style>
+    .tabla-pequena td, .tabla-pequena th { padding: .35rem .6rem; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+</style>
+
+</head>
+<body class="container">
+  <header>
+    <h1>Sistema de Análisis de Textos</h1>
+    <nav>
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/admin/">Admin</a></li>
+      </ul>
+    </nav>
+    <hr>
+  </header>
+  <main>
+    {% block contenido %}{% endblock %}
+  </main>
+  <footer style="margin-top:2rem;">
+    <hr>
+    <small>Zona horaria: America/Mexico_City – Interfaz en Español</small>
+  </footer>
+</body>
+</html>

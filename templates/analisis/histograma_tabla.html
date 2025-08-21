@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h2>Histograma en tabla – {{ archivo.nombre|default:archivo.archivo.name }}</h2>
+<p>Total de palabras: <strong>{{ total_palabras }}</strong> — Palabras únicas: <strong>{{ palabras_unicas }}</strong></p>
+<table role="grid" class="tabla-pequena mono">
+  <thead>
+    <tr><th>#</th><th>Palabra</th><th>Frecuencia</th></tr>
+  </thead>
+  <tbody>
+    {% for palabra, freq in filas %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ palabra }}</td>
+        <td>{{ freq }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p><a href="/">Volver</a></p>
+{% endblock %}

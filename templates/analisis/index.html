@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+{% block contenido %}
+<section>
+  <h2>Subir archivo (.txt)</h2>
+  <form action="{% url 'subir_archivo' %}" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="grid">
+      <label>Archivo{{ form.archivo }}</label>
+      <label>Nombre (opcional){{ form.nombre }}</label>
+    </div>
+    <button type="submit">Subir</button>
+  </form>
+</section>
+
+<section>
+  <h2>Archivos subidos</h2>
+  {% if archivos %}
+  <table role="grid" class="tabla-pequena mono">
+    <thead>
+      <tr><th>ID</th><th>Nombre</th><th>Ruta</th><th>Subido</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+      {% for a in archivos %}
+        <tr>
+          <td>{{ a.id }}</td>
+          <td>{{ a.nombre|default:"—" }}</td>
+          <td><a href="{{ a.archivo.url }}" target="_blank">{{ a.archivo.name }}</a></td>
+          <td>{{ a.subido_en }}</td>
+          <td>
+            <a role="button" href="{% url 'generar_histograma' a.id %}">Generar histograma</a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p>No hay archivos todavía. Sube uno para comenzar.</p>
+  {% endif %}
+</section>
+{% endblock %}
